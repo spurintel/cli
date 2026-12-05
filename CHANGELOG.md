@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.4](https://github.com/spurintel/cli/compare/v0.2.3...v0.2.4) (2026-12-05)
+
+
+### Features
+
+* add the ai feed to the feed catalog ([#43](https://github.com/spurintel/cli/issues/43)) ([7fc3387](https://github.com/spurintel/cli/commit/7fc3387541b1b769b0d32bb6b0cfcaeedb9383a4))
+
+
+### Bug Fixes
+
+* open a pull request for Homebrew cask updates ([#41](https://github.com/spurintel/cli/issues/41)) ([30586e9](https://github.com/spurintel/cli/commit/30586e926af09c684506a75eaf22a6d49e108312))
+
 ## [0.2.3](https://github.com/spurintel/cli/compare/v0.2.2...v0.2.3) (2026-12-05)
 
 
