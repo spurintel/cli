@@ -123,7 +123,8 @@ func TestReportsShareLayout(t *testing.T) {
 					t.Errorf("overlong line: %q", line)
 				}
 			}
-			if name != "catalog" && !strings.Contains(out, "None") {
+			// Context uses field-specific placeholders; see context_test.go.
+			if name != "catalog" && name != "context" && !strings.Contains(out, "None") {
 				t.Errorf("empty value placeholder missing: %s", out)
 			}
 		})

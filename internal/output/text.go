@@ -257,6 +257,10 @@ func writeBlock(b *strings.Builder, s Styles, width int, blk block) {
 	}
 }
 
+// placeholder is muted text that stands in for a missing value and says why it
+// is missing (for example "None detected" or "Unknown").
+type placeholder string
+
 // preStyled preserves a caller-provided status marker's semantic color.
 type preStyled string
 
@@ -294,6 +298,8 @@ func writeReportRowAt(b *strings.Builder, s Styles, width, indent int, key strin
 // valueText maps a field value to its display text and style.
 func valueText(s Styles, v any) (string, lipgloss.Style) {
 	switch val := v.(type) {
+	case placeholder:
+		return string(val), s.Empty
 	case string:
 		if val == "" {
 			return "None", s.Empty
