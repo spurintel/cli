@@ -80,9 +80,16 @@ homebrew_casks:
     homepage: https://github.com/spurintel/cli
     description: Official command-line interface for the Spur Context API
     directory: Casks
+    # The tap's main branch requires a pull request, so push the cask to a
+    # release branch and open a PR instead of committing to main.
     repository:
       owner: spurintel
       name: homebrew-tap
+      branch: "chore/spur-{{ .Version }}"
+      pull_request:
+        enabled: true
+        base:
+          branch: main
     commit_author:
       name: spurintelbot
       email: bot@spur.us
