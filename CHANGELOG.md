@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.3](https://github.com/spurintel/cli/compare/v0.2.2...v0.2.3) (2026-12-05)
+
+
+### Features
+
+* align CLI output with the Spur app ([#39](https://github.com/spurintel/cli/issues/39)) ([6944d63](https://github.com/spurintel/cli/commit/6944d632865b93247a59ff3e9857cedee1d5ac53))
+
 ## [0.2.2](https://github.com/spurintel/cli/compare/v0.2.1...v0.2.2) (2026-07-23)
 
 
