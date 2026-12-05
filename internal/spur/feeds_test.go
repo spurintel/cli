@@ -660,6 +660,7 @@ func TestLookupFeedType(t *testing.T) {
 		"dch",
 		"ipgeo",
 		"ipsummary",
+		"ai",
 	} {
 		if _, ok := LookupFeedType(name); !ok {
 			t.Errorf("LookupFeedType(%q) = not found, want found", name)

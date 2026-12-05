@@ -46,6 +46,7 @@ var FeedTypes = []FeedType{
 	{Name: "dch", Description: "Datacenter hosting (DCH) ranges"},
 	{Name: "ipgeo", Description: "IP geolocation (also offered as MMDB)"},
 	{Name: "ipsummary", Description: "Per-IP summary of Spur attributes"},
+	{Name: "ai", Description: "AI agent and crawler activity (also offered as MMDB)"},
 }
 
 // FeedFormat selects which artifact of a feed to download. Feeds are always
