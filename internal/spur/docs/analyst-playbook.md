@@ -29,7 +29,7 @@ The tool renders the final six-section markdown deterministically and validates 
 
 ### `tunnels[]` vs `client.proxies[]` — fundamentally different signals
 
-- **`tunnels[]`** — *"this IP **is** an exit node for this service."* Each entry means Spur attributes the IP itself to that VPN / Tor / proxy infrastructure. Use these when saying *"this IP is a Proton VPN exit."*
+- **`tunnels[]`** — *"this IP **is** part of this service's infrastructure (entry or exit)."* Each entry means Spur attributes the IP itself to that VPN / Tor / proxy infrastructure. Check `tunnels[].exits` and `tunnels[].entries` before saying which: an IP with `exits` listed is an entry point (users connect to it), so say *"this IP is a Proton VPN entry,"* not *"exit."*
 - **`client.proxies[]`** — *"clients observed connecting **from** this IP have been using these proxy services."* Does **not** mean the IP is one of those proxies. Typical case: a residential IP whose owner installed a proxy-reseller SDK.
 
 Never conflate them. If asked *"is this IP a proxy?"* the answer lives in `tunnels[]`. If asked *"what are the clients on this IP doing?"* the answer lives in `client.proxies[]` and `client.behaviors[]`. Both warrant a `get_tag_metadata` lookup, but the narrative role is different.
@@ -38,7 +38,7 @@ Never conflate them. If asked *"is this IP a proxy?"* the answer lives in `tunne
 
 ### Unattributed and partial tunnels
 
-A `tunnels[]` entry with `operator` empty (or only `type` set — `VPN`, `PROXY`, `REMOTE_DESKTOP`) still means *the IP is a tunnel exit*; Spur just can't name the service. Common for home-hosted OpenVPN, enterprise appliances (SonicWall, Cisco ASA), and unbranded SSTP. Don't paraphrase as a risk enum.
+A `tunnels[]` entry with `operator` empty (or only `type` set — `VPN`, `PROXY`, `REMOTE_DESKTOP`) still means *the IP is part of a tunnel service's infrastructure (entry or exit)*; Spur just can't name the service. Common for home-hosted OpenVPN, enterprise appliances (SonicWall, Cisco ASA), and unbranded SSTP. Don't paraphrase as a risk enum.
 
 Sanctioned phrasings for prose: *"tunnel with unattributed operator"*, *"home-hosted VPN,"* *"unbranded VPN appliance."* Confidence should be framed lower (no `get_tag_metadata` lookup exists for these entries) and `services[]` (e.g. `OPENVPN`, `IPSEC`, `WIREGUARD`) is the corroborating signal when present.
 
