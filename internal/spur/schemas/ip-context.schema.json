@@ -249,7 +249,7 @@
           },
           {
             "const": "TUNNEL",
-            "description": "Exit point for an anonymizing VPN/proxy/tunnel. Traffic is likely associated with this service."
+            "description": "The IP is part of an anonymizing VPN, proxy or tunnel service, as an entry point or an exit point depending on the operator. Traffic from an exit point is likely associated with this service. See tunnels[].entries and tunnels[].exits."
           },
           {
             "const": "WEB_SCRAPING",

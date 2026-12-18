@@ -17,9 +17,9 @@ type IPContext struct {
 	Infrastructure string        `json:"infrastructure" jsonschema:"Infrastructure type. One of: DATACENTER (generic VPS), MOBILE (4G/LTE networks), SATELLITE (IP location may diverge from physical location), IN_FLIGHT_WIFI (airline transit, IP location often distinct from physical), GOOGLE (Google-hosted pool routing wifi/untrusted-mobile traffic)."`
 	IP             string        `json:"ip" jsonschema:"IPv4 or IPv6 address associated with the connection."`
 	Location       Location      `json:"location" jsonschema:"Spur IP Geo location information for the IP."`
-	Risks          []string      `json:"risks" jsonschema:"Identified risk factors. Allowed: AD_FRAUD (ad fraud signs), CALLBACK_PROXY (can route residential/malware proxy traffic), GEO_MISMATCH (datacenter location differs from user location), LOGIN_BRUTEFORCE (persistent login attempts), TUNNEL (exit point for anonymizing VPN/proxy/tunnel), WEB_SCRAPING (automated/headless scraping)."`
+	Risks          []string      `json:"risks" jsonschema:"Identified risk factors. Allowed: AD_FRAUD (ad fraud signs), CALLBACK_PROXY (can route residential/malware proxy traffic), GEO_MISMATCH (datacenter location differs from user location), LOGIN_BRUTEFORCE (persistent login attempts), TUNNEL (entry or exit point of an anonymizing VPN/proxy/tunnel service), WEB_SCRAPING (automated/headless scraping)."`
 	Services       []string      `json:"services" jsonschema:"Services or protocols in use. Allowed: HTTP, IPSEC, L2TP, OPENVPN, PPTP, SHADOWSOCKS, SOCKS, VMESS, V2RAY, TROJAN, WIREGUARD, PROPRIETARY (non-standard/closed-source)."`
-	Tunnels        []TunnelEntry `json:"tunnels" jsonschema:"Information about tunneling services (VPN, TOR, etc.) whose exit nodes include this IP."`
+	Tunnels        []TunnelEntry `json:"tunnels" jsonschema:"Information about tunneling services (VPN, TOR, etc.) whose infrastructure includes this IP, as an entry point or an exit point. See entries and exits."`
 }
 
 // AIActivity describes AI operator activity observed from an IP.
@@ -62,7 +62,7 @@ type Location struct {
 	State   string `json:"state" jsonschema:"Name or code of the state."`
 }
 
-// TunnelEntry describes one tunneling service whose exit node includes this IP.
+// TunnelEntry describes one tunneling service whose infrastructure (entry or exit) includes this IP.
 type TunnelEntry struct {
 	Anonymous bool     `json:"anonymous" jsonschema:"Whether the tunnel operation is anonymized."`
 	Entries   []string `json:"entries,omitempty" jsonschema:"Entry node IP addresses for the tunnel."`

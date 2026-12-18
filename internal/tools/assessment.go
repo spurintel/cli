@@ -86,7 +86,7 @@ var riskGlosses = map[string]string{
 	"CALLBACK_PROXY":   "network can route traffic for residential or malware proxies.",
 	"GEO_MISMATCH":     "datacenter location differs from client location.",
 	"LOGIN_BRUTEFORCE": "persistent login attempts observed.",
-	"TUNNEL":           "anonymizing-tunnel exit.",
+	"TUNNEL":           "part of an anonymizing VPN, proxy or tunnel service (entry or exit).",
 	"WEB_SCRAPING":     "automated or headless scraping observed.",
 }
 
